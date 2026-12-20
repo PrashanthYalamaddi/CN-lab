@@ -1,0 +1,118 @@
+Computer Networks Lab | Experiment 1
+Prashanth | Linux
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ date
+Sun Dec 20 12:10:36 IST 2026
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ id -un
+ultron
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ip -brief -4 address
+lo               UNKNOWN        127.0.0.1/8
+wlan0            UP             192.168.1.7/24
+br-469e25a48321  UP             172.18.0.1/16
+docker0          DOWN           172.17.0.1/16
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ip -4 route
+default via 192.168.1.1 dev wlan0 proto dhcp src 192.168.1.7 metric 600
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown
+172.18.0.0/16 dev br-469e25a48321 proto kernel scope link src 172.18.0.1
+192.168.1.0/24 dev wlan0 proto kernel scope link src 192.168.1.7 metric 600
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ nmcli -f GENERAL.DEVICE,GENERAL.TYPE,GENERAL.HWADDR,GENERAL.STATE,IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,DHCP4.OPTION device show wlan0
+GENERAL.DEVICE:                         wlan0
+GENERAL.TYPE:                           wifi
+GENERAL.HWADDR:                         90:10:57:6D:E5:84
+GENERAL.STATE:                          100 (connected)
+IP4.ADDRESS[1]:                         192.168.1.7/24
+IP4.GATEWAY:                            192.168.1.1
+IP4.DNS[1]:                             192.168.1.1
+DHCP4.OPTION[1]:                        dhcp_client_identifier = 01:90:10:57:6d:e5:84
+DHCP4.OPTION[2]:                        dhcp_lease_time = 86400
+DHCP4.OPTION[3]:                        dhcp_server_identifier = 192.168.1.1
+DHCP4.OPTION[4]:                        domain_name_servers = 192.168.1.1
+DHCP4.OPTION[5]:                        expiry = 1797853927
+DHCP4.OPTION[6]:                        ip_address = 192.168.1.7
+DHCP4.OPTION[7]:                        netbios_name_servers = 192.168.1.1
+DHCP4.OPTION[8]:                        requested_broadcast_address = 1
+DHCP4.OPTION[9]:                        requested_domain_name = 1
+DHCP4.OPTION[10]:                       requested_domain_name_servers = 1
+DHCP4.OPTION[11]:                       requested_domain_search = 1
+DHCP4.OPTION[12]:                       requested_host_name = 1
+DHCP4.OPTION[13]:                       requested_interface_mtu = 1
+DHCP4.OPTION[14]:                       requested_ms_classless_static_routes = 1
+DHCP4.OPTION[15]:                       requested_nis_domain = 1
+DHCP4.OPTION[16]:                       requested_nis_servers = 1
+DHCP4.OPTION[17]:                       requested_ntp_servers = 1
+DHCP4.OPTION[18]:                       requested_rfc3442_classless_static_routes = 1
+DHCP4.OPTION[19]:                       requested_root_path = 1
+DHCP4.OPTION[20]:                       requested_routers = 1
+DHCP4.OPTION[21]:                       requested_static_routes = 1
+DHCP4.OPTION[22]:                       requested_subnet_mask = 1
+DHCP4.OPTION[23]:                       requested_time_offset = 1
+DHCP4.OPTION[24]:                       requested_wpad = 1
+DHCP4.OPTION[25]:                       routers = 192.168.1.1
+DHCP4.OPTION[26]:                       subnet_mask = 255.255.255.0
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ping -c 4 -s 32 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 32(60) bytes of data.
+40 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.035 ms
+40 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.056 ms
+40 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.026 ms
+40 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.049 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3051ms
+rtt min/avg/max/mdev = 0.026/0.041/0.056/0.011 ms
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ping -c 4 -s 32 -W 2 192.168.1.1
+PING 192.168.1.1 (192.168.1.1) 32(60) bytes of data.
+40 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.98 ms
+40 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.79 ms
+40 bytes from 192.168.1.1: icmp_seq=3 ttl=64 time=1.89 ms
+40 bytes from 192.168.1.1: icmp_seq=4 ttl=64 time=1.83 ms
+
+--- 192.168.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 1.786/1.869/1.975/0.070 ms
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ping -c 4 -s 32 -W 2 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 32(60) bytes of data.
+40 bytes from 8.8.8.8: icmp_seq=1 ttl=118 time=16.1 ms
+40 bytes from 8.8.8.8: icmp_seq=2 ttl=118 time=14.6 ms
+40 bytes from 8.8.8.8: icmp_seq=3 ttl=118 time=17.7 ms
+40 bytes from 8.8.8.8: icmp_seq=4 ttl=118 time=20.7 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 14.575/17.271/20.731/2.285 ms
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ nslookup google.com
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	google.com
+Address: 142.251.43.46
+Name:	google.com
+Address: 2404:6800:4007:833::200e
+
+ICMP route trace to google.com
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ target=$(getent ahostsv4 google.com | head -1 | cut -d" " -f1)
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ echo "$target"
+142.251.175.101
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ for ttl in {1..30}; do
+>     printf "Hop %2d   " "$ttl"
+>     reply=$(ping -4 -n -c 1 -W 2 -t "$ttl" "$target")
+>     echo "$reply" | grep -E '^From |bytes from' || echo "*"
+>     if [[ "$reply" == *"bytes from"* ]]; then break; fi
+> done
+Hop  1   From 192.168.1.1 icmp_seq=1 Time to live exceeded
+Hop  2   From 223.230.16.1 icmp_seq=1 Time to live exceeded
+Hop  3   From 59.144.94.165 icmp_seq=1 Time to live exceeded
+Hop  4   From 116.119.68.108 icmp_seq=1 Time to live exceeded
+Hop  5   64 bytes from 142.251.175.101: icmp_seq=1 ttl=108 time=48.7 ms
+
+ultron@Ultron:~/Downloads/CN lab/CN-LAB-main-py$ ip -brief link show wlan0
+wlan0            UP             90:10:57:6d:e5:84 <BROADCAST,MULTICAST,UP,LOWER_UP>
