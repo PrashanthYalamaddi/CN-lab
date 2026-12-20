@@ -1,0 +1,22 @@
+TCP file transfer | Two isolated Linux network namespaces
+One Linux host, two network stacks joined by a virtual Ethernet pair.
+
+receiver0@if2    UP             192.168.1.7/24
+sender0@if3      UP             192.168.1.8/24
+
+Receiver  $ python tcp_server.py
+Listening on: ('192.168.1.7', 5050)
+Client: ('192.168.1.8', 58196)
+Saved received_note.txt (186 bytes)
+SHA-256 verified.
+
+Sender    $ python tcp_client.py 192.168.1.7
+Connected to: ('192.168.1.7', 5050)
+Sent office_note.txt (186 bytes)
+Server verified and saved the file.
+
+Comparison on the lab host
+$ sha256sum sender/office_note.txt receiver/received_note.txt
+ed0620018b2bb2af6f49e47910cb6f6e2ebefa94f410a1fa8113e3f786f3c657  sender/office_note.txt
+ed0620018b2bb2af6f49e47910cb6f6e2ebefa94f410a1fa8113e3f786f3c657  receiver/received_note.txt
+PASS: The files are byte-for-byte identical.
