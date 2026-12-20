@@ -19,6 +19,8 @@ The DNS and UDP programs adapt the supplied CN lab examples. The recorded comman
 
 ## Lab reports
 
+[Combined day-to-day lab record (Word)](25MVCSMR0538_CN_DAY_TO_DAY_TEMPLATE.docx)
+
 - Experiment 1 · [PDF](Experiment-1/25MVCSMR0538_CN_Experiment_01.pdf) · [Word](Experiment-1/25MVCSMR0538_CN_Experiment_01.docx)
 - Experiment 2 · [PDF](Experiment-2/25MVCSMR0538_CN_Experiment_02.pdf) · [Word](Experiment-2/25MVCSMR0538_CN_Experiment_02.docx)
 - Experiment 3 · [PDF](Experiment-3/25MVCSMR0538_CN_Experiment_03.pdf) · [Word](Experiment-3/25MVCSMR0538_CN_Experiment_03.docx)
